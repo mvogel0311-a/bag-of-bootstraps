@@ -1,0 +1,14 @@
+# Output created when the code runs
+output/
+*.log
+*.smcl
+# Stata temporary and swap files
+*.stswp
+~*
+# Data obtained separately from ICPSR (not redistributed)
+data/ICPSR/
+data/Age_and_Employment_data.dta
+data/GREAT_Test_data.dta
+data/GREAT_Peers_SC.dta
+# System files
+.DS_Store
