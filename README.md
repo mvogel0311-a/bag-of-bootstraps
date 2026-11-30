@@ -4,14 +4,14 @@ Replication materials for the manuscript **"Bag of Bootstraps as a Method for As
 
 ## About this package
 
-The manuscript assesses how sensitive interaction effects in common regression models are to the particular cases in a sample, using a bag-of-bootstraps approach. Most analyses re-estimate each model across 10,000 bootstrap subsamples. This package contains the Stata code and data used to reproduce:
+This package contains the Stata code and data used to reproduce the following models in the BoB manuscript :
 
 - **Simulation studies:** data with no influential cases (Table 1, Figure 1), Type I error (Table 2, Figure 2), and Type II error (Table 5, Figure 3)
 - **Empirical examples:** interaction effects estimated with the General Social Survey (GSS), the National Youth Survey (NYS), and the G.R.E.A.T. evaluation data (Tables 3, 4, 6, and 7)
 - **Extensions:** stable interactions (Tables 8 and 9), the proportion of estimates in the same direction across waves (Figure 4), and a low-prevalence binary moderator (Table 10)
 - **Response to the Editor:** DFBETAS figures (Figures S1 to S5)
 
-This repository contains everything needed to reproduce every table and figure in the manuscript, plus the DFBETAS figures (S1–S5) provided in the response to the Editor. Some data are included here. The rest are publicly available from ICPSR; Step 2 below explains exactly where to get them, and the code builds the analysis variables from the original ICPSR files.
+The repository contains everything needed to reproduce each table and figure in the manuscript, including the DFBETAS figures (S1–S5) provided in the response to the Editor. All non-licensed data are included here. The rest are publicly available from ICPSR; Step 2 below explains how to download the original files, and provides the code to build the key variables from the original ICPSR files.
 
 ---
 
