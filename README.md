@@ -11,7 +11,7 @@ This package contains the Stata code and data used to reproduce the following mo
 - **Extensions:** stable interactions (Tables 8 and 9), the proportion of estimates in the same direction across waves (Figure 4), and a low-prevalence binary moderator (Table 10)
 - **Response to the Editor:** DFBETAS figures (Figures S1 to S5)
 
-The repository contains everything needed to reproduce each table and figure in the manuscript, including the DFBETAS figures (S1–S5) provided in the response to the Editor. All non-licensed data are included here. The rest are publicly available from ICPSR; Step 2 below explains how to download the original files, and provides the code to build the key variables from the original ICPSR files.
+The repository contains everything needed to reproduce each table and figure in the manuscript, including the DFBETAS figures (S1–S5) provided in the response to the Editor. All non-licensed data are included here. The rest are publicly available from ICPSR. Step 2 below explains how to download the original files, and provides the code to build the key variables from the original ICPSR files.
 
 ---
 
@@ -40,16 +40,16 @@ You should now have a folder containing `BoB_Replication_All.do`, `README.md`, a
 
 ---
 
-## Step 2. Get the data that are not included
+## Step 2. Download ICPSR Data
 
-Two studies are archived at the Inter-university Consortium for Political and Social Research (ICPSR). They are publicly available, but ICPSR's terms of use do not allow them to be redistributed, so you must download them yourself. You only need to download the original ICPSR data files and put them in one folder; the code builds every analysis variable from them (Section 0 of `BoB_Replication_All.do`).
+Two studies are archived at the Inter-university Consortium for Political and Social Research (ICPSR). They are publicly available, but ICPSR's terms of use do not allow them to be redistributed, so you must download them yourself. You only need to download the original ICPSR data files and put them in one folder. The .do does the rest (Section 0 of `BoB_Replication_All.do`).
 
 ### How to download from ICPSR
 
 1. Go to the study page (links below).
 2. Click **Download** and choose **Stata** format.
 3. Sign in or create a free ICPSR account when prompted, and agree to the terms of use.
-4. Unzip the download. Each wave or part of a study is a separate data file, named like `08375-0001-Data.dta`.
+4. Unzip the download. Each wave or part of a study is a separate data file, with naming conventions like `08375-0001-Data.dta`.
 5. Create a folder `data/ICPSR/` inside this repository and copy the data files listed below into it. Keep ICPSR's original file names.
 
 ### Study 1: National Youth Survey (NYS), Waves I–VII
@@ -66,17 +66,17 @@ Two studies are archived at the Inter-university Consortium for Political and So
 
 The series page lists all waves: https://www.icpsr.umich.edu/web/NACJD/series/88
 
-From these files the code builds `data/Age_and_Employment_data.dta` (one row per respondent per wave):
+From these files the .do file builds `data/Age_and_Employment_data.dta` (one row per respondent per wave):
 
 | Variable | Construction |
 |---|---|
-| `totaldel` | Sum of the wave's self-reported offense frequency items, each top-coded at 10. Set to missing for respondents with the values scale measured in fewer than four waves. |
+| `totaldel` | Sum of the wave's self-reported offense frequency items, each top-coded at 10. Set to missing for respondents with fewer than four waves of data. |
 | `anywork` | Any job in the past year (1 = yes). Wave VI and VII: employed in the most recent year, or in at least two of the three years covered. |
 | `age` | Age in years at each wave |
 | `values` | Mean of four importance items: having a good job, getting married, having a boyfriend/girlfriend, having children (1–5) |
 | `ethnicity`, `male` | Sex and ethnicity from Wave I. The names follow the original analysis file, in which they were stored under each other's names; Section 3.3 builds the correct `male` (1 = male) and `white` (1 = Anglo) indicators before estimation. |
 
-The analytic sample is 10,268 person-waves from 1,598 respondents.
+The analytic sample is 10,268 person-observations from 1,598 respondents.
 
 ### Study 2: Evaluation of the Gang Resistance Education and Training (G.R.E.A.T.) Program in the United States, 1995–1999
 
@@ -84,7 +84,7 @@ ICPSR study 3337: https://www.icpsr.umich.edu/web/NACJD/studies/3337
 
 Copy the Part 5 file (longitudinal student data, 3,568 cases) into `data/ICPSR/`: `03337-0005-Data.dta`
 
-From this file the code builds two analysis files:
+The .do file builds two analysis files:
 
 **`data/GREAT_Test_data.dta`** (Section 4.2 and Figure S3)
 
@@ -94,7 +94,7 @@ From this file the code builds two analysis files:
 | `peernorm1` | Wave 1 deviant peer association: mean of 15 items on how many friends engaged in each behavior (none of them = 0 … all of them = 4), divided by its standard deviation |
 | `excite` | Wave 1: "Excitement is more important than security" (1 = strongly disagree … 5 = strongly agree) |
 
-The analytic sample is 1,713 respondents with complete data on all three variables.
+The analytic sample consists of 1,713 respondents with complete data on all three variables.
 
 **`data/GREAT_Peers_SC.dta`** (Section 5, Table 8, Panel B)
 
@@ -105,7 +105,7 @@ The analytic sample is 1,713 respondents with complete data on all three variabl
 | `peerdel` | Wave 2 deviant peer association (mean of the same 15 items, 0–4) |
 | `selfcontrol` | Wave 2: sum of eight impulsivity and risk-seeking items (1–5 each; range 8–40) |
 
-In every case, ICPSR's missing-data codes are set to missing before the variables are built.
+In every case, ICPSR's missing-data codes are set to missing before the variables are constructed.
 
 ---
 
@@ -160,7 +160,7 @@ The GSS extracts are drawn from the General Social Survey 1972–2016 Cumulative
 
 ---
 
-## Step 4. Run the code
+## Step 4. Run the .do file
 
 1. Open `BoB_Replication_All.do` in Stata.
 2. Near the top, edit the `cd` line so it points to the folder you downloaded in Step 1 (the folder that contains `BoB_Replication_All.do`). For example:
